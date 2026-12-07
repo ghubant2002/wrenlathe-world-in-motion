@@ -85,7 +85,7 @@ export function derivePose(p: Progress, aspect: number): Pose {
   const narrow = clamp01((1 - aspect) / 0.4);
   const side = 1 - narrow;
 
-  const partX = mix(mix(1.75, -1.75, a), 0, s) * side;
+  const partX = mix(mix(2.5, -1.9, a), 0, s) * side;
   const wideY = 0.5 * s * (1 - pf);
   const narrowY = mix(mix(mix(-1.5, -1.35, a), 0.95, s), 0, Math.max(pf, k));
   const partY = mix(wideY, narrowY, narrow);
@@ -99,7 +99,7 @@ export function derivePose(p: Progress, aspect: number): Pose {
   const spread = s * (1 - pf);
   const focus = p.svc * 3;
 
-  let camZ = mix(7.6, 6.6, a);
+  let camZ = mix(9.4, 7, a);
   camZ = mix(camZ, 5.4, s);
   camZ = mix(camZ, 9.5, pr);
   camZ = mix(camZ, 6.2, pf);
@@ -110,7 +110,7 @@ export function derivePose(p: Progress, aspect: number): Pose {
   const camX = (focus - 1.5) * RING_PITCH * s * (1 - pr);
 
   let dim = mix(1, 0.3, pr);
-  dim = mix(dim, 0.55, pf);
+  dim = mix(dim, 0.36, pf);
   dim = mix(dim, 0.2, w);
   dim = mix(dim, 1, k);
 

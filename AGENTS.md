@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Scroll state is a plain mutable object in `src/lib/scene-state.ts`; ScrollTriggers write it, the single `useFrame` in `src/components/scene/Scene.tsx` reads it via `derivePose`. Why: no React re-renders per frame.
+- New 3D choreography goes into `derivePose` as a blend in page order, not as tweens on three.js objects. Why: the pose must be identical for a scroll position in both directions.
+- The 3D scene is imported only through `SceneMount` (lazy, after mount). Why: `/` is server-rendered and three.js must not load on the server.
+- Sections that hold while scrolling use a tall section with a CSS `sticky` child, never ScrollTrigger `pin`. Why: pins shift trigger positions of later sections.
+- Import gsap, ScrollTrigger and useGSAP from `@/lib/gsap`. Why: plugins are registered once, browser-only.
+- Part shape lives in `src/lib/part-profile.ts` (no three.js). Why: shared by the 3D mesh, the tool path and the no-WebGL drawing.
+- No post-processing passes; glow is additive sprites. Why: frame-rate budget on phones.

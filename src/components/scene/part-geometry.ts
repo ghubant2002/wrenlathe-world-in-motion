@@ -5,7 +5,7 @@ type RGB = readonly [number, number, number];
 const STEEL: RGB = [0.78, 0.8, 0.84];
 const BRASS: RGB = [0.88, 0.66, 0.34];
 const GUNMETAL: RGB = [0.44, 0.46, 0.5];
-const RAW: RGB = [0.17, 0.16, 0.15];
+const RAW: RGB = [0.31, 0.3, 0.3];
 const FINISH: readonly RGB[] = [STEEL, BRASS, GUNMETAL, BRASS];
 
 type RowKind = "capIn" | "capOut" | "outer" | "bore";

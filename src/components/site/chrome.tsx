@@ -260,7 +260,8 @@ export function ProgressRail() {
           <span
             className={cn(
               "label-mono transition-opacity duration-300",
-              i === active ? "text-foreground opacity-100" : "text-muted-foreground opacity-0 group-hover:opacity-100",
+              "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+              i === active ? "text-foreground" : "text-muted-foreground",
             )}
           >
             {c.label}

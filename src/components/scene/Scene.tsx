@@ -18,7 +18,8 @@ const POSE_DAMP = 6;
 const LEAN_DAMP = 3;
 const SPIN_IDLE = 0.28;
 const SPIN_CUT = 7;
-const TOOL_ANGLE = 0.95;
+// Negative: the tool sits on the side away from the copy, so sparks fly off-screen.
+const TOOL_ANGLE = -0.7;
 const SPARK_GRAVITY = 6;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -47,10 +48,10 @@ function makeGlowTexture() {
   const ctx = c.getContext("2d");
   if (ctx) {
     const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, "rgba(255,196,120,1)");
-    g.addColorStop(0.18, "rgba(255,128,48,0.9)");
-    g.addColorStop(0.5, "rgba(190,62,18,0.35)");
-    g.addColorStop(1, "rgba(120,30,10,0)");
+    g.addColorStop(0, "rgba(206,92,34,1)");
+    g.addColorStop(0.25, "rgba(150,56,18,0.8)");
+    g.addColorStop(0.6, "rgba(80,26,10,0.35)");
+    g.addColorStop(1, "rgba(60,16,6,0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
   }
@@ -94,8 +95,8 @@ function stepSparks(
   const { pos, vel, life, max, hot } = sim;
   const rdx = Math.sin(TOOL_ANGLE);
   const rdz = Math.cos(TOOL_ANGLE);
-  const tdx = Math.cos(TOOL_ANGLE);
-  const tdz = -Math.sin(TOOL_ANGLE);
+  const tdx = -Math.cos(TOOL_ANGLE);
+  const tdz = Math.sin(TOOL_ANGLE);
   for (let i = 0; i < life.length; i++) {
     const o = i * 3;
     let l = (life[i] ?? 0) - dt;
@@ -185,7 +186,7 @@ function World({ wrap, low, reduced }: WorldProps) {
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
-        roughnessFactor = mix(0.82, roughnessFactor, smoothstep(0.2, 0.42, vColor.g));`,
+        roughnessFactor = mix(0.6, roughnessFactor, smoothstep(0.34, 0.44, vColor.g));`,
       );
     };
     return m;
@@ -385,7 +386,7 @@ function World({ wrap, low, reduced }: WorldProps) {
       </group>
 
       {/* The warm light at the end of the bore, seen during the contact fly-through. */}
-      <mesh position={[0, -0.9, -8]}>
+      <mesh position={[0, 0, -8]}>
         <planeGeometry args={[22, 22]} />
         <meshBasicMaterial
           ref={glow}
