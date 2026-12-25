@@ -202,11 +202,18 @@ export function Nav() {
         aria-hidden={!open}
         data-lenis-prevent
         className={cn(
-          "fixed inset-0 z-40 grid grid-rows-[minmax(0,1fr)_auto] gap-5 bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-24 transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:px-10 md:pt-28 md:pb-8",
+          "site-menu fixed inset-0 z-40 grid grid-rows-[minmax(0,1fr)_auto] gap-5 bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-24 transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:px-10 md:pt-28 md:pb-8",
           open ? "visible [clip-path:inset(0_0_0_0)]" : "invisible [clip-path:inset(0_0_100%_0)]",
         )}
       >
-        <ul className="flex min-h-0 flex-col justify-end overflow-y-auto overscroll-contain">
+        <div className="menu-body">
+          <div className="menu-intro" aria-hidden="true">
+            <span className="label-mono text-ember">Wrenlathe / Explore</span>
+            <p className="display menu-statement">Built to<br />hold up.</p>
+            <p className="max-w-64 text-sm leading-relaxed text-muted-foreground">Precision engineering for systems that matter. From the first drawing to production.</p>
+            <div className="mt-8 flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-ember" /><span className="label-mono text-muted-foreground">Cloud · AI · Security · Product</span></div>
+          </div>
+        <ul className="menu-links min-h-0 overflow-y-auto overscroll-contain">
           {MENU.map((c, i) => (
             <li key={c.id} className="shrink-0 border-t border-border">
               <a
@@ -216,19 +223,22 @@ export function Nav() {
                   e.preventDefault();
                   go(c.id);
                 }}
-                className="group flex min-h-10 items-baseline gap-3 py-[clamp(0.25rem,1dvh,0.9rem)] md:gap-5"
+                className="menu-link group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-3 md:gap-5"
               >
-                <span className="label-mono w-8 text-muted-foreground">0{i + 2}</span>
-                <span className="display text-[clamp(2rem,min(7vw,7dvh),6rem)] transition-colors group-hover:text-ember">
+                <span className="label-mono text-muted-foreground">0{i + 2}</span>
+                <span className="display menu-title transition-[color,transform] duration-300 group-hover:translate-x-2 group-hover:text-ember group-focus-visible:text-ember">
                   {c.label}
                 </span>
+                <span aria-hidden="true" className="menu-arrow text-muted-foreground transition-[color,transform] duration-300 group-hover:-rotate-45 group-hover:text-ember">↗</span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="label-mono max-w-full text-muted-foreground">
-          hello@wrenlathe.example · Fictional concept site
-        </p>
+        </div>
+        <div className="menu-footer label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-4 text-muted-foreground">
+          <span>hello@wrenlathe.example</span>
+          <span>Fictional concept site</span>
+        </div>
       </nav>
     </>
   );
