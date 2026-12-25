@@ -213,7 +213,7 @@ export function Nav() {
             <p className="max-w-64 text-sm leading-relaxed text-muted-foreground">Precision engineering for systems that matter. From the first drawing to production.</p>
             <div className="mt-8 flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-ember" /><span className="label-mono text-muted-foreground">Cloud · AI · Security · Product</span></div>
           </div>
-        <ul className="menu-links min-h-0 overflow-y-auto overscroll-contain">
+        <ul className="menu-links min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-contain">
           {MENU.map((c, i) => (
             <li key={c.id} className="shrink-0 border-t border-border">
               <a
