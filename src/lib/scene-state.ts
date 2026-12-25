@@ -87,7 +87,7 @@ export function derivePose(p: Progress, aspect: number): Pose {
 
   const partX = mix(mix(2.5, -1.9, a), 0, s) * side;
   const wideY = 0.5 * s * (1 - pf);
-  const narrowY = mix(mix(mix(-1.5, -1.35, a), 0.95, s), 0, Math.max(pf, k));
+  const narrowY = mix(mix(mix(-2.1, 1.65, a), 0.95, s), 0, Math.max(pf, k));
   const partY = mix(wideY, narrowY, narrow);
 
   let rotZ = mix(-0.45, -0.2, a);
