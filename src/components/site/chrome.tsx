@@ -133,11 +133,16 @@ export function Nav() {
 
   useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const go = (id: string) => {
@@ -195,14 +200,15 @@ export function Nav() {
         id="site-menu"
         aria-label="Main"
         aria-hidden={!open}
+        data-lenis-prevent
         className={cn(
-          "fixed inset-0 z-40 flex flex-col justify-end bg-background px-5 pb-10 pt-28 transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:px-10 md:pb-14",
+          "fixed inset-0 z-40 grid grid-rows-[minmax(0,1fr)_auto] gap-5 bg-background px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-24 transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] md:px-10 md:pt-28 md:pb-8",
           open ? "visible [clip-path:inset(0_0_0_0)]" : "invisible [clip-path:inset(0_0_100%_0)]",
         )}
       >
-        <ul className="space-y-1">
+        <ul className="flex min-h-0 flex-col justify-end overflow-y-auto overscroll-contain">
           {MENU.map((c, i) => (
-            <li key={c.id} className="border-t border-border">
+            <li key={c.id} className="shrink-0 border-t border-border">
               <a
                 href={`#${c.id}`}
                 tabIndex={open ? 0 : -1}
@@ -210,17 +216,17 @@ export function Nav() {
                   e.preventDefault();
                   go(c.id);
                 }}
-                className="group flex items-baseline gap-5 py-3 md:py-4"
+                className="group flex min-h-10 items-baseline gap-3 py-[clamp(0.25rem,1dvh,0.9rem)] md:gap-5"
               >
                 <span className="label-mono w-8 text-muted-foreground">0{i + 2}</span>
-                <span className="display text-5xl transition-colors group-hover:text-ember md:text-8xl">
+                <span className="display text-[clamp(2rem,min(7vw,7dvh),6rem)] transition-colors group-hover:text-ember">
                   {c.label}
                 </span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="label-mono mt-8 text-muted-foreground">
+        <p className="label-mono max-w-full text-muted-foreground">
           hello@wrenlathe.example · Fictional concept site
         </p>
       </nav>
